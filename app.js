@@ -27,6 +27,7 @@ import { viewSummaries } from './src/features/day-summary.js';
 import { createViewSwitch } from './src/features/view-switch.js';
 import { showPlanner } from './src/features/app-entrance.js';
 import { openHelpFromAddress } from './src/features/help-link.js';
+import { openSectionFromAddress } from './src/features/open-link.js';
 import { createBackStack, installBackStack } from './src/ui/back-stack.js';
 import { wireBackButton } from './src/features/back-button.js';
 import { createDayStore } from './src/state/day-store.js';
@@ -3825,7 +3826,20 @@ import { parseChecklistLine as parseBlockChecklistLine, renderBlockNotesPreview,
   const tour = createTour({ getActiveModal: () => activeModal, closeModal, closePopovers: closeAllPopovers, setPane: view => setMobileView(view), range: () => plannerRangeView, setRange: view => { if (view !== plannerRangeView) toggleWeekView(); }, isReady: () => !!settings.onboardingComplete });
   // The first time each main dialog opens, a short guide inside it (src/features/first-use.js).
   createFirstUse({ tour, isReady: () => !!settings.onboardingComplete, isFloating: () => !!pipFeature?.isOpen(), getActiveModal: () => activeModal });
-  const onboarding = createOnboarding({ settings: () => settings, persistSettings, startHour, endHour, time, chevronSvg, openListPopover, openModal, closeModal, seedFirstBlock: seedFirstBlockAfterOnboarding, afterFinish: () => { render(); requestAnimationFrame(() => qs('[data-focus]')?.focus({ preventScroll: true })); }, openInstall: () => installFeature.open(), keepTheme: () => { if (themeController.get() === 'system') themeController.set(themeController.resolved()); }, startTour: () => tour.startWhenIdle() });
+  // /?open=<section> (src/features/open-link.js): what a shared link opens; on a first run, once setup finishes.
+  let linkAfterSetup = null;
+  const openHelp = () => { const help = qs('[data-help-modal]'); updateStorageUsage(); openModal(help, qs('.modal__close', help)); };
+  const openLinkedSection = (section, year) => ({
+    'plan-year': () => { openHorizon('year', date); afterHistory(() => horizonView.openPlan(year))(); },
+    'year-review': () => { openHorizon('year', date); afterHistory(() => horizonView.openReview(year))(); },
+    horizon: () => openHorizon('year', year ? new Date(year, 0, 1) : date),
+    journal: () => openJournal(),
+    stats: () => openStats(),
+    insights: () => afterHistory(() => { insightsFeature.focusYear(year || date.getFullYear()); insightsFeature.invalidate(); statsFeature.setView('insights'); renderStats(); openModal(qs('[data-stats-modal]')); })(),
+    settings: () => qs('[data-settings-open]')?.click(),
+    help: openHelp
+  })[section]?.();
+  const onboarding = createOnboarding({ settings: () => settings, persistSettings, startHour, endHour, time, chevronSvg, openListPopover, openModal, closeModal, seedFirstBlock: seedFirstBlockAfterOnboarding, afterFinish: () => { render(); requestAnimationFrame(() => qs('[data-focus]')?.focus({ preventScroll: true })); }, openInstall: () => installFeature.open(), keepTheme: () => { if (themeController.get() === 'system') themeController.set(themeController.resolved()); }, startTour: () => (linkAfterSetup ? openLinkedSection(linkAfterSetup.section, linkAfterSetup.year) : tour.startWhenIdle()) });
   const fromMenu = action => () => { closeHeaderMenus(); action(); };
   qsa('[data-install-open]').forEach(button => button.addEventListener('click', fromMenu(() => installFeature.open())));
   qsa('[data-sync-guide-open]').forEach(button => button.addEventListener('click', fromMenu(() => syncGuide.open())));
@@ -3845,7 +3859,8 @@ import { parseChecklistLine as parseBlockChecklistLine, renderBlockNotesPreview,
   // /?help opens How it works, except on a first run (src/features/help-link.js).
   requestAnimationFrame(() => {
     const firstRun = onboarding.maybeOpen();
-    openHelpFromAddress({ firstRun, open: () => { const help = qs('[data-help-modal]'); updateStorageUsage(); openModal(help, qs('.modal__close', help)); } });
+    openHelpFromAddress({ firstRun, open: openHelp });
+    openSectionFromAddress({ firstRun, open: openLinkedSection, later: asked => { linkAfterSetup = asked; } });
     // The address read, Back starts to follow what is open once the planner shows (src/features/back-button.js).
     wireBackButton({ stack: backStack, closeMenus: closeHeaderMenus, tour });
   });

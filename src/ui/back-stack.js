@@ -38,7 +38,7 @@
  * current entry becomes the first one of a new session, whatever an earlier
  * load left there (a reload never brings layers back); entries left below by
  * an earlier load are skipped when Back reaches them. Addresses the planner
- * reads once and cleans (?help, ?start, a sign-in's answer), and the
+ * reads once and cleans (?help, ?open, ?start, a sign-in's answer), and the
  * parameters of links from earlier releases (RETIRED_PARAMS), never come back:
  * every entry pushed carries the clean address, and one reached by Back is
  * cleaned too.
@@ -51,11 +51,12 @@
 export const BACK_STATE_KEY = 'dpBack';
 
 /**
- * Read once as the planner loads, then taken out of the address: help (src/features/help-link.js), start
+ * Read once as the planner loads, then taken out of the address: help (src/features/help-link.js), open and
+ * year (a link to a section, src/features/open-link.js), start
  * (src/first-visit.js); code, state, error and error_description: Dropbox's answer to a sign-in (1.38,
  * src/features/personal-sync.js).
  */
-export const ONE_TIME_PARAMS = Object.freeze(['help', 'start', 'code', 'state', 'error', 'error_description']);
+export const ONE_TIME_PARAMS = Object.freeze(['help', 'open', 'year', 'start', 'code', 'state', 'error', 'error_description']);
 
 /**
  * The parameters of links that earlier releases sent (until 1.38): a licence or a gift key from an email, a

@@ -109,7 +109,7 @@ function layer(stack, name, { keep = false, onBack = null } = {}) {
 }
 
 test('the address without what the planner reads once: the rest of the query and the hash stay', () => {
-  assert.deepEqual([...ONE_TIME_PARAMS], ['help', 'start', 'code', 'state', 'error', 'error_description']);
+  assert.deepEqual([...ONE_TIME_PARAMS], ['help', 'open', 'year', 'start', 'code', 'state', 'error', 'error_description']);
   // Dropbox's answer to a sign-in (1.38): read once by Personal sync, never pushed back into the history.
   assert.equal(cleanHref(`${ORIGIN}/?code=abc&state=xyz`), '/');
   assert.equal(cleanHref(`${ORIGIN}/?error=access_denied&error_description=The+user+chose+not+to+give+your+app+access&state=xyz&theme=dark`), '/?theme=dark');
@@ -655,7 +655,7 @@ test('app.js registers its dialogs, popovers and views; the other layers registe
   assert.match(app, /backStack\.open\(popover, \{ alive: \(\) => popover\.isConnected,/);
   assert.match(app, /backStack\.closed\(activePopover\.el\);/);
   assert.match(app, /qs, qsa, backStack,/, 'the view switch records the view');
-  assert.match(app, /openHelpFromAddress\(\{[^\n]*\n {4}\/\/[^\n]*\n {4}wireBackButton\(\{ stack: backStack, closeMenus: closeHeaderMenus, tour \}\);/, 'started after the launch links were read');
+  assert.match(app, /openHelpFromAddress\(\{[^\n]*\n {4}openSectionFromAddress\(\{[^\n]*\n {4}\/\/[^\n]*\n {4}wireBackButton\(\{ stack: backStack, closeMenus: closeHeaderMenus, tour \}\);/, 'started after the launch links were read');
   assert.match(read('src/features/view-switch.js'), /backStack\?\.view\(view, \{ back: \(\) => setRange\(firstView\) \}\);/);
   assert.match(read('src/features/horizon-view.js'), /backLayers\.open\(handle, \{ back: \(\) => \(onEscape \? onEscape\(\) : handle\.close\(\)\),/, 'an overlay: Back does what Escape does');
   assert.match(read('src/features/horizon-view.js'), /activeOverlay = null;\n {8}backLayers\.closed\(handle\);/);

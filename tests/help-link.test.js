@@ -66,11 +66,12 @@ test('the planner opens Help once and takes ?help out of the address, so a reloa
 test('the planner reads ?help on the frame of first-run setup, and opens How it works with focus inside', () => {
   const app = read('app.js');
   assert.match(app, /import \{ openHelpFromAddress \} from '\.\/src\/features\/help-link\.js';/);
-  assert.match(app, /const firstRun = onboarding\.maybeOpen\(\);\n {4}openHelpFromAddress\(\{ firstRun, open: \(\) => \{ const help = qs\('\[data-help-modal\]'\); updateStorageUsage\(\); openModal\(help, qs\('\.modal__close', help\)\); \} \}\);/);
+  assert.match(app, /const firstRun = onboarding\.maybeOpen\(\);\n {4}openHelpFromAddress\(\{ firstRun, open: openHelp \}\);/);
+  assert.match(app, /const openHelp = \(\) => \{ const help = qs\('\[data-help-modal\]'\); updateStorageUsage\(\); openModal\(help, qs\('\.modal__close', help\)\); \};/);
   // …before the entrance's first frame, which then finds a dialog open and steps aside (showPlanner never holds
   // the planner back for the opening seal when ?help asks for a dialog: src/features/app-entrance.js).
   assert.ok(app.indexOf('openHelpFromAddress({') < app.indexOf('showPlanner({'));
-  assert.match(read('src/features/app-entrance.js'), /const arriving = dialog \|\| asksForHelp\(search\);/);
+  assert.match(read('src/features/app-entrance.js'), /const arriving = dialog \|\| asksForHelp\(search\) \|\| !!linkedSection\(search\);/);
   assert.match(read('src/features/app-entrance.js'), /const opened = !!doc\.querySelector\('\.modal:not\(\[hidden\]\)'\);/);
   assert.match(read('sw.js'), /'\.\/src\/features\/help-link\.js'/, 'offline too');
 });

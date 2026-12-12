@@ -68,6 +68,7 @@ app.js                   application coordinator and shared interaction shell
       ├─ week.js
       ├─ workspace.js
       ├─ year-plan.js       Plan your year: the guided session that sets up Horizon, then prints it
+      ├─ open-link.js       /?open=<section> (and /plan-your-year): a link that opens the planner on a section
       ├─ year-print.js      the year on one landscape page
       ├─ quarter-review.js  the quarterly check-in (with quarter-session.js and quarter-print.js)
       ├─ year-review.js     your year in review, on one printable page

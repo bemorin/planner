@@ -36,7 +36,7 @@ test('it never plays with reduced motion, in the background, from history, twice
 test('1.39: no link opens a dialog on launch any more; the entrance reads no gift, purchase or licence parameter', () => {
   const source = read('src/features/app-entrance.js');
   assert.doesNotMatch(source, /hasLaunchDialog|LAUNCH_DIALOG_PARAMS|'gift'|'license'|'purchase'|'checkout_id'/);
-  assert.match(source, /const arriving = dialog \|\| asksForHelp\(search\);/);
+  assert.match(source, /const arriving = dialog \|\| asksForHelp\(search\) \|\| !!linkedSection\(search\);/, 'only ?help and a link to a section (src/features/open-link.js)');
 });
 
 test('a slow device gets a short fade, a very slow one nothing', () => {

@@ -295,7 +295,7 @@ test('the tour is wired: entries, setup hand-off, cache and styles', () => {
   assert.equal((html.match(/data-tour-open/g) || []).length, 2, 'How it works and More');
   assert.match(html, /<button class="primary-button" type="button" data-tour-open>Take the tour<\/button>/, 'How it works: the main action');
   assert.match(onboarding, /startTour\(\);/);
-  assert.match(app, /startTour: \(\) => tour\.startWhenIdle\(\)/);
+  assert.match(app, /startTour: \(\) => \(linkAfterSetup \? openLinkedSection\(linkAfterSetup\.section, linkAfterSetup\.year\) : tour\.startWhenIdle\(\)\)/, 'unless a shared link asked for a section (src/features/open-link.js)');
   assert.match(app, /tour\.maybeOffer\(\)/);
   assert.match(sw, /'\.\/src\/features\/tour\.js'/);
   assert.match(sw, /'\.\/src\/features\/tour-model\.js'/);

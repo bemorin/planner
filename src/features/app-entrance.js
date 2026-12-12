@@ -36,6 +36,7 @@
 // stopping the whole planner from loading.
 import * as seal from './opening-seal.js';
 import { asksForHelp } from './help-link.js';
+import { linkedSection } from './open-link.js';
 
 export const ENTRANCE_SEEN_KEY = 'daily-planner-ui:entrance-seen';
 /** The whole entrance ends within this many milliseconds of its first frame. */
@@ -215,7 +216,7 @@ export function startAppEntrance({ dialog = false, doc = globalThis.document, st
  * seal gone (whenPlannerShown). Returns the entrance planned, or 'held'.
  */
 export function showPlanner({ dialog = false, doc = globalThis.document, storage = sessionStore(), search = globalThis.location?.search || '', shown = null } = {}) {
-  const arriving = dialog || asksForHelp(search);
+  const arriving = dialog || asksForHelp(search) || !!linkedSection(search);
   const readyAt = globalThis.performance?.now?.();
   const start = () => startAppEntrance({ dialog, doc, storage, readyAt });
   if (typeof shown === 'function') whenPlannerShown(shown, { doc });

@@ -2,6 +2,13 @@
 
 All notable changes to Daily Planner are recorded here. Versions follow `major.minor.patch`; a feature release bumps the minor number.
 
+## 1.40.2 — 2026-12-12
+
+Links that open the planner on a section.
+
+- **Send someone straight to Plan your year.** `/plan-your-year` (or `/?open=plan-year`) opens the planner on Plan your year; add `&year=2027` to choose the year. Someone opening the planner for the first time sets it up first, then lands on Plan your year instead of the tour.
+- **Other sections have links too:** `/?open=` followed by `year-review`, `horizon`, `journal`, `stats`, `insights`, `settings` or `help`. The link is read once and leaves the address, so a reload or a bookmark opens the planner as usual.
+
 ## 1.40.1 — 2026-11-12
 
 Reset local data touches only this browser.

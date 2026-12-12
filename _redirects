@@ -11,6 +11,10 @@
 /privacy/ /legal/privacy/ 301
 /terms/ /legal/terms/ 301
 /cookies/ /legal/cookies/ 301
+# A link to send someone: the planner opens on Plan your year (src/features/open-link.js).
+# 302, so the destination can change without browsers keeping the old one.
+/plan-your-year /?open=plan-year 302
+/plan-your-year/ /?open=plan-year 302
 # The Teams and partners pages (/teams/, /partners/ and /partners/statement/)
 # are gone since 1.39, when Daily Planner became free: their addresses, and
 # anything under them, go to the welcome page for good (301). Their older
